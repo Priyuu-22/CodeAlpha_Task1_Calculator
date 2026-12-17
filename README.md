@@ -34,3 +34,9 @@ CodeAlpha Internship - Task 1
 ### NovaCalc - Main Interface
 
 ![NovaCalc Screenshot](screenshots/calculator.png)
+
+---
+
+## 📸 Project Screenshot
+
+![NovaCalc Calculator](calculator.png.jpeg)
