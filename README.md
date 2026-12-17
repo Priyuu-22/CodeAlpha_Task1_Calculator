@@ -1,8 +1,7 @@
 # NovaCalc - Advanced Calculator
 
 ## About
-NovaCalc is an advanced calculator built
-using HTML, CSS and JavaScript.
+NovaCalc is an advanced calculator developed using HTML, CSS and JavaScript as part of the CodeAlpha internship.
 
 ## Features
 - Basic calculations
@@ -20,8 +19,12 @@ using HTML, CSS and JavaScript.
 - JavaScript
 
 ## How to Run
-1. Download the repository.
-2. Open index.html in your browser.
+1. Clone or download this repository.
+2. Open the project folder in VS Code.
+3. Open `index.html` in your browser.
 
 ## Developed By
-Your Name
+Priyanka Kurliye
+
+## Internship
+CodeAlpha Internship - Task 1
