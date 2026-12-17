@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111126">
+  <title>Smart Scientific Calculator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app-shell">
+
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark">C</span>
+        <span>
+            Calculator
+          <span class="brand-accent"></span>
+          <small>SMART SCIENTIFIC CALCULATOR</small>
+        </span>
+      </a>
+
+      <div class="top-actions">
+        <span class="live-indicator"><i></i> READY</span>
+        <button class="icon-btn" id="themeBtn">☼</button>
+        <button class="icon-btn" id="settingsBtn">⚙</button>
+      </div>
+    </header>
+
+    <section class="workspace">
+
+      <section class="calculator panel">
+
+        <div class="display-area">
+          <div class="display-meta">
+            <span id="angleMode">DEG</span>
+            <span id="memoryIndicator" class="hidden">M</span>
+            <span id="expressionStatus">SCIENTIFIC MODE</span>
+          </div>
+
+          <div id="expression" class="expression">0</div>
+          <div id="result" class="result">0</div>
+        </div>
+
+        <div class="utility-row">
+          <button class="utility-btn" id="angleBtn">DEG</button>
+          <button class="utility-btn" data-insert="(">(</button>
+          <button class="utility-btn" data-insert=")">)</button>
+          <button class="utility-btn" data-insert="π">π</button>
+          <button class="utility-btn" data-insert="e">e</button>
+          <button class="utility-btn" id="copyBtn">COPY</button>
+        </div>
+
+        <div class="keypad" id="keypad">
+
+          <button class="key function" data-insert="sin(">sin</button>
+          <button class="key function" data-insert="cos(">cos</button>
+          <button class="key function" data-insert="tan(">tan</button>
+          <button class="key function" data-insert="sqrt(">√</button>
+          <button class="key function" data-insert="^">xʸ</button>
+
+          <button class="key function" data-insert="log(">log</button>
+          <button class="key function" data-insert="ln(">ln</button>
+          <button class="key function" data-insert="abs(">abs</button>
+          <button class="key function" data-insert="%">%</button>
+          <button class="key danger" data-action="clear">AC</button>
+
+          <button class="key" data-insert="7">7</button>
+          <button class="key" data-insert="8">8</button>
+          <button class="key" data-insert="9">9</button>
+          <button class="key operator" data-insert="÷">÷</button>
+          <button class="key function" data-action="backspace">⌫</button>
+
+          <button class="key" data-insert="4">4</button>
+          <button class="key" data-insert="5">5</button>
+          <button class="key" data-insert="6">6</button>
+          <button class="key operator" data-insert="×">×</button>
+          <button class="key function" data-action="sign">±</button>
+
+          <button class="key" data-insert="1">1</button>
+          <button class="key" data-insert="2">2</button>
+          <button class="key" data-insert="3">3</button>
+          <button class="key operator" data-insert="−">−</button>
+          <button class="key function" data-insert="!">!</button>
+
+          <button class="key" data-insert="0">0</button>
+          <button class="key" data-insert=".">.</button>
+          <button class="key function" data-insert="Ans">Ans</button>
+          <button class="key operator" data-insert="+">+</button>
+          <button class="key equals" data-action="equals">=</button>
+
+        </div>
+
+        <div class="memory-row">
+          <span class="memory-label">MEMORY</span>
+          <button class="mini-btn" data-memory="MC">MC</button>
+          <button class="mini-btn" data-memory="MR">MR</button>
+          <button class="mini-btn" data-memory="M+">M+</button>
+          <button class="mini-btn" data-memory="M−">M−</button>
+          <span id="memoryValue" class="memory-value">0</span>
+        </div>
+
+      </section>
+
+      <aside class="side-column">
+
+        <section class="panel history-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">YOUR WORK</span>
+              <h2>History</h2>
+            </div>
+            <button id="clearHistoryBtn" class="text-btn">CLEAR</button>
+          </div>
+
+          <div id="historyList" class="history-list">
+            <p class="empty-state">Your calculations will appear here.</p>
+          </div>
+        </section>
+
+        <section class="panel quick-tools">
+          <span class="eyebrow">MORE THAN A CALCULATOR</span>
+          <h2>Quick tools</h2>
+
+          <button class="tool-link" data-open="unitModal">
+            <span class="tool-icon">⇄</span>
+            <span>
+              <b>Unit converter</b>
+              <small>Length, weight, temperature</small>
+            </span>
+            <span class="tool-arrow">↗</span>
+          </button>
+
+          <button class="tool-link" data-open="percentModal">
+            <span class="tool-icon">％</span>
+            <span>
+              <b>Percentage & GST</b>
+              <small>Discount, increase, GST</small>
+            </span>
+            <span class="tool-arrow">↗</span>
+          </button>
+
+          <button class="tool-link" data-open="currencyModal">
+            <span class="tool-icon">₹</span>
+            <span>
+              <b>Currency converter</b>
+              <small>Live exchange rates</small>
+            </span>
+            <span class="tool-arrow">↗</span>
+          </button>
+        </section>
+
+      </aside>
+    </section>
+
+    <footer>
+      <span>Calculator <b>v2.0</b></span>
+      <span>Made for curious minds <span class="footer-dot">●</span></span>
+    </footer>
+
+  </main>
+
+  <!-- UNIT CONVERTER -->
+  <div class="modal-backdrop hidden" id="unitModal">
+    <section class="modal panel">
+      <button class="modal-close" data-close>×</button>
+      <span class="eyebrow">CONVERSION TOOL</span>
+      <h2>Unit converter</h2>
+
+      <label>Category
+        <select id="unitCategory">
+          <option value="length">Length</option>
+          <option value="weight">Weight</option>
+          <option value="temperature">Temperature</option>
+        </select>
+      </label>
+
+      <div class="two-fields">
+        <label>From<select id="unitFrom"></select></label>
+        <label>To<select id="unitTo"></select></label>
+      </div>
+
+      <label>Value
+        <input id="unitInput" type="number" value="1" step="any">
+      </label>
+
+      <div class="tool-result">
+        <small>CONVERTED VALUE</small>
+        <strong id="unitResult">—</strong>
+      </div>
+      <p class="modal-note">Conversions are calculated locally.</p>
+    </section>
+  </div>
+
+  <!-- PERCENTAGE AND GST -->
+  <div class="modal-backdrop hidden" id="percentModal">
+    <section class="modal panel">
+      <button class="modal-close" data-close>×</button>
+      <span class="eyebrow">QUICK MATH</span>
+      <h2>Percentage & GST</h2>
+
+      <div class="tab-row">
+        <button class="tab active" data-percent-tab="percent">Percentage</button>
+        <button class="tab" data-percent-tab="gst">GST</button>
+      </div>
+
+      <div id="percentFields">
+        <label>What percentage?
+          <input id="percentRate" type="number" value="10">
+        </label>
+
+        <label>Of amount
+          <input id="percentAmount" type="number" value="500">
+        </label>
+
+        <div class="tool-result">
+          <small>RESULT</small>
+          <strong id="percentResult">50</strong>
+        </div>
+      </div>
+
+      <div id="gstFields" class="hidden">
+        <label>Base amount
+          <input id="gstAmount" type="number" value="1000">
+        </label>
+
+        <label>GST rate
+          <select id="gstRate">
+            <option value="5">5%</option>
+            <option value="12">12%</option>
+            <option value="18" selected>18%</option>
+            <option value="28">28%</option>
+          </select>
+        </label>
+
+        <div class="result-grid">
+          <div class="tool-result">
+            <small>GST AMOUNT</small>
+            <strong id="gstValue">180</strong>
+          </div>
+          <div class="tool-result">
+            <small>TOTAL</small>
+            <strong id="gstTotal">1180</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CURRENCY CONVERTER -->
+  <div class="modal-backdrop hidden" id="currencyModal">
+    <section class="modal panel">
+      <button class="modal-close" data-close>×</button>
+      <span class="eyebrow">LIVE EXCHANGE RATES</span>
+      <h2>Currency converter</h2>
+
+      <label>Amount
+        <input id="currencyAmount" type="number" value="1" min="0">
+      </label>
+
+      <div class="two-fields">
+        <label>From
+          <select id="currencyFrom">
+            <option>INR</option>
+            <option>USD</option>
+            <option>EUR</option>
+            <option>GBP</option>
+            <option>JPY</option>
+            <option>AED</option>
+            <option>CAD</option>
+            <option>AUD</option>
+            <option>SGD</option>
+          </select>
+        </label>
+
+        <label>To
+          <select id="currencyTo">
+            <option>USD</option>
+            <option>INR</option>
+            <option>EUR</option>
+            <option>GBP</option>
+            <option>JPY</option>
+            <option>AED</option>
+            <option>CAD</option>
+            <option>AUD</option>
+            <option>SGD</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="convertCurrencyBtn" class="primary-btn">
+        Get live conversion
+      </button>
+
+      <div class="tool-result">
+        <small>CONVERTED AMOUNT</small>
+        <strong id="currencyResult">—</strong>
+        <p id="currencyStatus" class="modal-note">
+          Rates are fetched when you convert.
+        </p>
+      </div>
+
+      <p class="modal-note">
+        Requires an internet connection. Rates are indicative.
+      </p>
+    </section>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <section class="modal panel">
+      <button class="modal-close" data-close>×</button>
+      <span class="eyebrow">MAKE IT YOURS</span>
+      <h2>Advanced settings</h2>
+
+      <label>Accent color
+        <select id="accentSelect">
+          <option value="violet">Electric violet</option>
+          <option value="blue">Ocean blue</option>
+          <option value="mint">Mint green</option>
+          <option value="pink">Rose pink</option>
+        </select>
+      </label>
+
+      <label>Number precision
+        <select id="precisionSelect">
+          <option value="2">2 decimal places</option>
+          <option value="4">4 decimal places</option>
+          <option value="6">6 decimal places</option>
+          <option value="8">8 decimal places</option>
+        </select>
+      </label>
+
+      <label class="switch-row">
+        <span><b>Button sounds</b><small>Play a soft tone on key press</small></span>
+        <input id="soundToggle" type="checkbox" checked>
+      </label>
+
+      <label class="switch-row">
+        <span><b>Button animations</b><small>Enable press and result animations</small></span>
+        <input id="animationToggle" type="checkbox" checked>
+      </label>
+
+      <label class="switch-row">
+        <span><b>Scientific angle mode</b><small>Use radians instead of degrees</small></span>
+        <input id="radianToggle" type="checkbox">
+      </label>
+
+      <button id="resetSettingsBtn" class="secondary-btn">
+        Reset settings
+      </button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
