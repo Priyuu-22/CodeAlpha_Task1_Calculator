@@ -28,3 +28,9 @@ Priyanka Kurliye
 
 ## Internship
 CodeAlpha Internship - Task 1
+
+## Screenshots
+
+### NovaCalc - Main Interface
+
+![NovaCalc Screenshot](screenshots/calculator.png)
